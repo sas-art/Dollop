@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAWEDGE — Jeans & Cuero</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --off-white: #f5f0e8;
+    --cream: #e8e0d0;
+    --rust: #c4490a;
+    --gold: #b8963e;
+    --gray: #888;
+    --light-gray: #d4cfc7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--rust);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--rust);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.25s ease;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+    color: var(--off-white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--rust); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--light-gray);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+
+  .nav-cart {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--rust);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.2s;
+  }
+  .nav-cart:hover { background: #a33d08; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+  }
+
+  .hero-title .accent {
+    color: var(--rust);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.7em;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 360px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--rust);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+
+  .btn-ghost {
+    color: var(--off-white);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: gap 0.2s;
+  }
+  .btn-ghost:hover { gap: 18px; }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-container {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1008 0%, #2d1a0a 50%, #0a0a0a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+  }
+
+  /* Big background texture */
+  .hero-img-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 70% 50%, rgba(196,73,10,0.15) 0%, transparent 60%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.01) 2px,
+        rgba(255,255,255,0.01) 4px
+      );
+    z-index: 1;
+  }
+
+  .hero-product-badge {
+    position: absolute;
+    bottom: 60px;
+    left: 40px;
+    background: var(--off-white);
+    color: var(--black);
+    padding: 20px 24px;
+    z-index: 3;
+    animation: floatUp 3s ease-in-out infinite;
+  }
+
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .badge-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 4px;
+  }
+  .badge-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+
+  /* Big decorative text */
+  .hero-bg-text {
+    position: absolute;
+    bottom: -20px;
+    right: -10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12rem;
+    color: rgba(255,255,255,0.025);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid #1f1f1f;
+    border-bottom: 1px solid #1f1f1f;
+    padding: 16px 0;
+    overflow: hidden;
+    background: var(--rust);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 18s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    white-space: nowrap;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .marquee-item::after {
+    content: '✦';
+    font-size: 0.6rem;
+  }
+
+  /* PRODUCTS SECTION */
+  .section {
+    padding: 100px 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .section-title em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.85em;
+  }
+
+  .view-all {
+    color: var(--off-white);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--rust);
+    padding-bottom: 4px;
+    transition: color 0.2s;
+  }
+  .view-all:hover { color: var(--rust); }
+
+  /* Product Grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .product-card {
+    position: relative;
+    background: #111;
+    overflow: hidden;
+    cursor: none;
+    group: true;
+  }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .product-card:hover .product-img { transform: scale(1.04); }
+
+  /* Product image backgrounds - styled placeholders */
+  .prod-jeans-1 {
+    background: linear-gradient(160deg, #1a2535 0%, #0d1520 40%, #1e1008 100%);
+  }
+  .prod-jeans-2 {
+    background: linear-gradient(160deg, #0f1822 0%, #1a2535 50%, #0a1018 100%);
+  }
+  .prod-jeans-3 {
+    background: linear-gradient(160deg, #151d2a 0%, #0a1218 60%, #1a2535 100%);
+  }
+  .prod-leather-1 {
+    background: linear-gradient(160deg, #1a0a05 0%, #2d1510 40%, #0f0806 100%);
+  }
+  .prod-leather-2 {
+    background: linear-gradient(160deg, #200e07 0%, #1a0a05 50%, #0f0806 100%);
+  }
+  .prod-leather-3 {
+    background: linear-gradient(160deg, #150805 0%, #241208 60%, #1a0a05 100%);
+  }
+
+  .product-icon {
+    font-size: 5rem;
+    opacity: 0.25;
+    position: absolute;
+  }
+
+  .product-visual-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .product-badge-new {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--rust);
+    color: white;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  .product-badge-sale {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  .product-add {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 44px; height: 44px;
+    background: var(--rust);
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s;
+  }
+  .product-card:hover .product-add {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .product-info {
+    padding: 20px 20px 24px;
+    border-top: 1px solid #1f1f1f;
+  }
+
+  .product-category {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 6px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    color: var(--off-white);
+  }
+
+  .product-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .product-price {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--off-white);
+  }
+
+  .product-price-old {
+    font-size: 0.8rem;
+    color: var(--gray);
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+
+  .product-sizes {
+    display: flex;
+    gap: 6px;
+  }
+
+  .size-dot {
+    font-size: 0.6rem;
+    color: var(--gray);
+    border: 1px solid #2a2a2a;
+    padding: 2px 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* BANNER */
+  .banner {
+    margin: 0 80px;
+    background: linear-gradient(135deg, #1a0a05 0%, #2d1208 50%, #1a0a05 100%);
+    padding: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .banner::before {
+    content: 'LEATHER';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10rem;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+
+  .banner-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .banner-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 3.5vw, 4rem);
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+
+  .banner-title em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .banner-desc {
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    font-size: 0.95rem;
+  }
+
+  .banner-stats {
+    display: flex;
+    gap: 40px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  .banner-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    background: linear-gradient(135deg, #2d1208, #1a0a05);
+    position: relative;
+  }
+
+  .leather-icon {
+    font-size: 8rem;
+    opacity: 0.2;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 80px;
+    background: #0d0d0d;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .testimonial-card {
+    background: #111;
+    padding: 36px;
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--rust);
+    opacity: 0.3;
+    position: absolute;
+    top: 10px;
+    left: 28px;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: var(--light-gray);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-weight: 300;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 36px; height: 36px;
+    background: var(--rust);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: white;
+  }
+
+  .author-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .author-location {
+    font-size: 0.7rem;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-left: auto;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #050505;
+    padding: 80px;
+    border-top: 1px solid #1a1a1a;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+  }
+
+  .footer-brand .nav-logo {
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .footer-desc {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 260px;
+    font-weight: 300;
+  }
+
+  .footer-col-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--off-white); }
+
+  .footer-bottom {
+    padding: 24px 80px;
+    border-top: 1px solid #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #050505;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+
+  .payment-icons {
+    display: flex;
+    gap: 12px;
+  }
+
+  .payment-icon {
+    background: #1a1a1a;
+    color: var(--gray);
+    padding: 4px 10px;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    border: 1px solid #2a2a2a;
+  }
+
+  /* Cart notification */
+  .cart-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--rust);
+    color: white;
+    padding: 16px 24px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    z-index: 200;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cart-notification.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Cart counter */
+  .cart-count {
+    background: var(--off-white);
+    color: var(--rust);
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+  }
+
+  /* Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 24px 60px; }
+    .section { padding: 60px 24px; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .banner { margin: 0 24px; padding: 40px 24px; grid-template-columns: 1fr; }
+    .banner-visual { display: none; }
+    .testimonials { padding: 60px 24px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer { padding: 60px 24px; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { padding: 20px 24px; flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">RAW<span>EDGE</span></a>
+  <ul class="nav-links">
+    <li><a href="#jeans">Jeans</a></li>
+    <li><a href="#camperas">Camperas</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cart" onclick="openCart()">
+    🛒 Carrito <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Nueva Colección 2025</p>
+    <h1 class="hero-title">
+      ESTILO<br>
+      <span class="accent">sin</span><br>
+      LÍMITES
+    </h1>
+    <p class="hero-desc">Jeans bootcut de alta calidad y camperas de cuero genuino. Prendas que duran, estilo que define.</p>
+    <div class="hero-cta">
+      <a href="#productos" class="btn-primary">Ver Colección</a>
+      <a href="#camperas" class="btn-ghost">Camperas de Cuero</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-container">
+      <div class="hero-product-badge">
+        <div class="badge-label">Destacado</div>
+        <div class="badge-text">Cuero genuino</div>
+      </div>
+    </div>
+    <div class="hero-bg-text">JEAN</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">JEANS BOOTCUT</span>
+    <span class="marquee-item">CAMPERAS DE CUERO</span>
+    <span class="marquee-item">ENVÍO GRATIS +$50.000</span>
+    <span class="marquee-item">CUERO GENUINO</span>
+    <span class="marquee-item">NUEVA COLECCIÓN</span>
+    <span class="marquee-item">JEANS BOOTCUT</span>
+    <span class="marquee-item">CAMPERAS DE CUERO</span>
+    <span class="marquee-item">ENVÍO GRATIS +$50.000</span>
+    <span class="marquee-item">CUERO GENUINO</span>
+    <span class="marquee-item">NUEVA COLECCIÓN</span>
+  </div>
+</div>
+
+<!-- JEANS SECTION -->
+<section class="section" id="jeans" style="padding-bottom: 40px;">
+  <div class="section-header fade-in">
+    <div>
+      <p class="section-label">Colección</p>
+      <h2 class="section-title">JEANS <em>Bootcut</em></h2>
+    </div>
+    <a href="#" class="view-all">Ver todos</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card fade-in">
+      <div class="product-img prod-jeans-1">
+        <div class="product-icon">👖</div>
+        <div class="product-visual-label">BOOT</div>
+        <span class="product-badge-new">NUEVO</span>
+        <button class="product-add" onclick="addToCart('Jean Bootcut Classic')">+</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Jeans Bootcut</p>
+        <p class="product-name">Classic Indigo Bootcut</p>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">$12.999</span>
+          </div>
+          <div class="product-sizes">
+            <span class="size-dot">36</span>
+            <span class="size-dot">38</span>
+            <span class="size-dot">40</span>
+            <span class="size-dot">42</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in">
+      <div class="product-img prod-jeans-2">
+        <div class="product-icon">👖</div>
+        <div class="product-visual-label">CUT</div>
+        <span class="product-badge-sale">−20%</span>
+        <button class="product-add" onclick="addToCart('Jean Bootcut Dark')">+</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Jeans Bootcut</p>
+        <p class="product-name">Dark Wash Bootcut</p>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">$10.399</span>
+            <span class="product-price-old">$12.999</span>
+          </div>
+          <div class="product-sizes">
+            <span class="size-dot">36</span>
+            <span class="size-dot">38</span>
+            <span class="size-dot">42</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in">
+      <div class="product-img prod-jeans-3">
+        <div class="product-icon">👖</div>
+        <div class="product-visual-label">RAW</div>
+        <button class="product-add" onclick="addToCart('Jean Bootcut Raw')">+</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Jeans Bootcut</p>
+        <p class="product-name">Raw Edge Bootcut</p>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">$14.500</span>
+          </div>
+          <div class="product-sizes">
+            <span class="size-dot">38</span>
+            <span class="size-dot">40</span>
+            <span class="size-dot">42</span>
+            <span class="size-dot">44</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEATHER BANNER -->
+<section class="banner fade-in">
+  <div>
+    <p class="banner-tag">✦ Artesanía Premium</p>
+    <h2 class="banner-title">CUERO <em>real,</em><br>ESTILO<br>ETERNO</h2>
+    <p class="banner-desc">Cada campera es confeccionada a mano con cuero genuino seleccionado. Una inversión en estilo que dura décadas.</p>
+    <a href="#camperas" class="btn-primary">Ver Camperas</a>
+  </div>
+  <div class="banner-visual">
+    <span class="leather-icon">🧥</span>
+  </div>
+</section>
+
+<!-- CAMPERAS SECTION -->
+<section class="section" id="camperas">
+  <div class="section-header fade-in">
+    <div>
+      <p class="section-label">Premium</p>
+      <h2 class="section-title">CAMPERAS <em>de Cuero</em></h2>
+    </div>
+    <a href="#" class="view-all">Ver todas</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card fade-in">
+      <div class="product-img prod-leather-1">
+        <div class="product-icon">🧥</div>
+        <div class="product-visual-label">MOTO</div>
+        <span class="product-badge-new">NUEVO</span>
+        <button class="product-add" onclick="addToCart('Campera Moto Clásica')">+</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Campera de Cuero</p>
+        <p class="product-name">Moto Clásica Negra</p>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">$58.000</span>
+          </div>
+          <div class="product-sizes">
+            <span class="size-dot">S</span>
+            <span class="size-dot">M</span>
+            <span class="size-dot">L</span>
+            <span class="size-dot">XL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in">
+      <div class="product-img prod-leather-2">
+        <div class="product-icon">🧥</div>
+        <div class="product-visual-label">BIKER</div>
+        <span class="product-badge-sale">−15%</span>
+        <button class="product-add" onclick="addToCart('Campera Biker Marrón')">+</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Campera de Cuero</p>
+        <p class="product-name">Biker Vintage Marrón</p>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">$49.300</span>
+            <span class="product-price-old">$58.000</span>
+          </div>
+          <div class="product-sizes">
+            <span class="size-dot">M</span>
+            <span class="size-dot">L</span>
+            <span class="size-dot">XL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in">
+      <div class="product-img prod-leather-3">
+        <div class="product-icon">🧥</div>
+        <div class="product-visual-label">SLIM</div>
+        <button class="product-add" onclick="addToCart('Campera Slim Fit')">+</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Campera de Cuero</p>
+        <p class="product-name">Slim Fit Premium</p>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">$65.000</span>
+          </div>
+          <div class="product-sizes">
+            <span class="size-dot">S</span>
+            <span class="size-dot">M</span>
+            <span class="size-dot">L</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="nosotros">
+  <div class="section-header fade-in">
+    <div>
+      <p class="section-label">Clientes</p>
+      <h2 class="section-title">LO QUE <em>dicen</em></h2>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-in">
+      <p class="testimonial-text">La campera de cuero que compré superó todas mis expectativas. La calidad es increíble y llegó súper rápido. La recomiendo a todos.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MG</div>
+        <div>
+          <p class="author-name">Martina González</p>
+          <p class="author-location">Buenos Aires</p>
+        </div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <p class="testimonial-text">Los jeans bootcut son exactamente lo que buscaba. El tallaje es perfecto y el denim se siente muy premium. Ya compré dos pares.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">LP</div>
+        <div>
+          <p class="author-name">Lucas Pérez</p>
+          <p class="author-location">Córdoba</p>
+        </div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <p class="testimonial-text">Atención al cliente excelente. Me ayudaron a elegir la talla correcta y el envío llegó en perfectas condiciones. ¡10 puntos!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SF</div>
+        <div>
+          <p class="author-name">Sofía Flores</p>
+          <p class="author-location">Rosario</p>
+        </div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">RAW<span>EDGE</span></a>
+    <p class="footer-desc">Moda con carácter. Jeans y cuero de calidad premium para quienes saben lo que quieren.</p>
+  </div>
+  <div>
+    <p class="footer-col-title">Tienda</p>
+    <ul class="footer-links">
+      <li><a href="#">Jeans Bootcut</a></li>
+      <li><a href="#">Camperas de Cuero</a></li>
+      <li><a href="#">Novedades</a></li>
+      <li><a href="#">Ofertas</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Ayuda</p>
+    <ul class="footer-links">
+      <li><a href="#">Guía de talles</a></li>
+      <li><a href="#">Envíos y devoluciones</a></li>
+      <li><a href="#">Preguntas frecuentes</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Contacto</p>
+    <ul class="footer-links">
+      <li><a href="#">📱 WhatsApp</a></li>
+      <li><a href="#">📸 Instagram</a></li>
+      <li><a href="#">✉️ Email</a></li>
+      <li><a href="#">📍 Ubicación</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p class="footer-copy">© 2025 RAWEDGE. Todos los derechos reservados.</p>
+  <div class="payment-icons">
+    <span class="payment-icon">VISA</span>
+    <span class="payment-icon">MASTERCARD</span>
+    <span class="payment-icon">MERCADOPAGO</span>
+    <span class="payment-icon">TRANSFERENCIA</span>
+  </div>
+</div>
+
+<!-- CART NOTIFICATION -->
+<div class="cart-notification" id="cartNotif">
+  ✓ <span id="cartNotifText">Producto agregado</span>
+</div>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  // Cart
+  let cartCount = 0;
+  function addToCart(name) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    document.getElementById('cartNotifText').textContent = name + ' agregado';
+    const notif = document.getElementById('cartNotif');
+    notif.classList.add('show');
+    setTimeout(() => notif.classList.remove('show'), 2800);
+  }
+  function openCart() {
+    alert('🛒 Carrito (' + cartCount + ' productos)\n\nFuncionalidad de pago próximamente.\nContactanos por WhatsApp para confirmar tu pedido.');
+  }
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
